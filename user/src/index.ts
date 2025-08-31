@@ -1,0 +1,20 @@
+import cors from "cors";
+import dotenv from "dotenv";
+import express from "express";
+import connectDb from "./config/db.js";
+import { connectRabbitMQ } from "./config/rabbitmq.js";
+import { redisClient } from "./config/redis.js";
+import userRoutes from "./routes/user.js";
+dotenv.config();
+const app = express();
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+app.use(cors());
+const port = process.env.PORT || 3000;
+connectDb();
+redisClient();
+connectRabbitMQ();
+app.use("/api/users", userRoutes);
+app.listen(port, () => {
+  console.log(`Server is running on http://localhost:${port}`);
+});
