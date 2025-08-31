@@ -53,7 +53,7 @@ export const getAllChats = async (req: AuthenticatedRequest, res: Response) => {
 
       try {
         const { data } = await axios.get(
-          `http://localhost:5000/api/users/${otherUserId}`
+          `http://18.143.174.13:5000/api/users/${otherUserId}`
         );
         return {
           user: data,
@@ -183,7 +183,7 @@ export const getMessagesByChat = async (
     }
     try {
       const { data } = await axios.get(
-        `http://localhost:5000/api/users/${otherUserId}`
+        `http://18.143.174.13:5000/api/users/${otherUserId}`
       );
       res.json({
         messages,
